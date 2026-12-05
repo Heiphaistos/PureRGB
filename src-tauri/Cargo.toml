@@ -1,6 +1,6 @@
 [package]
 name = "purergb"
-version = "0.59.0"
+version = "0.60.0"
 description = "PureRGB — contrôle RGB, ARGB, ventilateurs, AIO et hubs pour Windows 10/11"
 authors = ["Heiphaistos"]
 edition = "2021"
@@ -34,6 +34,8 @@ tauri-plugin-process = "2"
 # Vérification de la signature de la mise à jour portable (self_update.rs) : déjà dans Cargo.lock via tauri-plugin-updater
 minisign-verify = "0.3"
 base64 = "0.22"
+# Signature post-quantique ML-DSA-65 des mises à jour (pq_update.rs)
+fips204 = { version = "0.4", default-features = false, features = ["ml-dsa-65"] }
 tiny-skia = "0.11"
 ab_glyph = "0.2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp"] }
@@ -90,3 +92,6 @@ lto = true
 codegen-units = 1
 strip = true
 panic = "abort"
+
+[dev-dependencies]
+fips204 = { version = "0.4", default-features = false, features = ["default-rng", "ml-dsa-65"] }

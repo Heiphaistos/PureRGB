@@ -108,6 +108,17 @@ jobs:
             echo "::warning::Pas de .sig : release sans mise a jour automatique"
           fi
 
+      # Seconde signature, post-quantique (ML-DSA-65) : champ pq_signature de latest.json + .sig2 de l'exe portable.
+      # Les clients exigent minisign ET ML-DSA ; sans le secret UPDATE_SIGNING_KEY_PQ la release échoue (jamais de release non signée).
+      - name: Post-quantum signatures (ML-DSA-65)
+        env:
+          UPDATE_SIGNING_KEY_PQ: ${{ secrets.UPDATE_SIGNING_KEY_PQ }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pq" && cp scripts/sign-update-pq.mjs "$RUNNER_TEMP/pq/"
+          npm install --prefix "$RUNNER_TEMP/pq" --ignore-scripts --no-audit --no-fund @noble/post-quantum@0.7.1
+          if [ -f artifacts/latest.json ]; then node "$RUNNER_TEMP/pq/sign-update-pq.mjs" purergb manifest artifacts/latest.json; fi
+          if [ -f artifacts/PureRGB-portable.exe ]; then node "$RUNNER_TEMP/pq/sign-update-pq.mjs" purergb file artifacts/PureRGB-portable.exe; fi
+
       - name: Create release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
@@ -115,6 +126,7 @@ jobs:
           files: |
             artifacts/PureRGB-portable.exe
             artifacts/PureRGB-portable.exe.sig
+            artifacts/PureRGB-portable.exe.sig2
             artifacts/bundle/nsis/*.exe
             artifacts/bundle/nsis/*.exe.sig
             artifacts/latest.json

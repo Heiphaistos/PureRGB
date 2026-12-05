@@ -29,6 +29,8 @@ export async function checkForUpdate(silent = true): Promise<boolean> {
       if (!silent) await message("PureRGB est à jour.", { title: "Mise à jour" });
       return false;
     }
+    // Seconde signature, post-quantique (ML-DSA-65) du manifeste : sans elle, rien n'est proposé ni téléchargé.
+    await invoke("update_verify_pq", { raw: update.rawJson });
     const ok = await ask(
       `PureRGB ${update.version} est disponible (vous avez la ${update.currentVersion}).` +
         (update.body ? `\n\nNouveautés :\n${update.body}` : "") +

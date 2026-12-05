@@ -2,6 +2,7 @@
 //! de la mise à jour installée. Le fichier téléchargé est vérifié avec la même clé minisign que
 //! le manifeste (`plugins.updater.pubkey`) avant de remplacer quoi que ce soit.
 
+use sha2::Digest;
 use anyhow::{bail, Context, Result};
 use base64::Engine;
 use std::path::{Path, PathBuf};
@@ -68,11 +69,16 @@ fn stage(version: &str) -> Result<PathBuf> {
     let old = cur.with_extension("exe.old");
     let url = format!("{BASE}/v{version}/PureRGB-portable.exe");
     let sig_file = cur.with_extension("exe.new.sig");
+    let sig2_file = cur.with_extension("exe.new.sig2");
     let r = (|| {
         curl(&url, &new)?;
         curl(&format!("{url}.sig"), &sig_file)?;
+        curl(&format!("{url}.sig2"), &sig2_file)?;
         let data = std::fs::read(&new)?;
         verify(&data, &std::fs::read_to_string(&sig_file)?, &pubkey()?)?;
+        // Seconde signature, post-quantique (ML-DSA-65) : les deux doivent tenir.
+        let sha = format!("{:x}", sha2::Sha256::digest(&data));
+        crate::pq_update::verify_file("PureRGB-portable.exe", &sha, &std::fs::read_to_string(&sig2_file)?).map_err(|e| anyhow::anyhow!(e))?;
         let _ = std::fs::remove_file(&old);
         std::fs::rename(&cur, &old).context("l'exécutable actuel ne peut pas être déplacé (dossier protégé ?)")?;
         if let Err(e) = std::fs::rename(&new, &cur) {
@@ -82,6 +88,7 @@ fn stage(version: &str) -> Result<PathBuf> {
         Ok(())
     })();
     let _ = std::fs::remove_file(&sig_file);
+    let _ = std::fs::remove_file(&sig2_file);
     if r.is_err() {
         let _ = std::fs::remove_file(&new);
     }

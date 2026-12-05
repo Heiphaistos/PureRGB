@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 0.60.0
+
+- **Mises à jour : double signature, post-quantique** : en plus de la signature minisign (Ed25519) de l'installeur, le manifeste `latest.json` et l'exécutable portable portent maintenant une signature ML-DSA-65 (FIPS 204). L'application n'installe une mise à jour que si les DEUX signatures sont valides : un ordinateur quantique qui casserait Ed25519 ne permettrait plus de forger une mise à jour. Aucun changement visible pour l'utilisateur.
+
 ## 0.59.0
 
 - **Cartes mères MSI : éclairage LED par LED en natif** (85 cartes dont la MS-7D93 Z790 Gaming Pro WiFi) : chaque connecteur ARGB (JRAINBOW 1 et 2, JCORSAIR) reçoit une couleur par LED (60 par défaut, réglable jusqu'à 200 ou 240 selon le connecteur), plus les LEDs embarquées, JPIPE et JRGB, au lieu d'une seule couleur par connecteur. Le pilote intégré offre donc plus de LEDs qu'OpenRGB et devient le pilote principal de ces cartes. Tout est volatil (jamais d'enregistrement dans la carte) et l'état d'origine est rendu à la fermeture. Table de cartes et octets d'activation tirés de l'analyse du contrôleur de référence (voir `docs/rgb-protocols/msi-mystic-light.md`). Non essayé sur carte réelle : en cas de problème d'éclairage, désactiver les pilotes natifs dans Réglages rend la main à OpenRGB. Les cartes MSI hors de cette table gardent le mode « une couleur par connecteur ».

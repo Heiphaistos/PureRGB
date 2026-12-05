@@ -15,6 +15,7 @@ mod hotplug;
 mod inventory;
 mod led_catalog;
 mod selftest;
+mod pq_update;
 mod self_update;
 mod job;
 mod netdev;
@@ -524,6 +525,7 @@ pub fn run() {
             background::background_status,
             xinput::xinput_state,
             background::background_stop,
+            pq_update::update_verify_pq,
             self_update::update_is_portable,
             self_update::update_prepare,
             self_update::update_portable,
