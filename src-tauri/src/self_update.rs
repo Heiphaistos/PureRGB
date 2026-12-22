@@ -59,10 +59,19 @@ fn curl(url: &str, dest: &Path) -> Result<()> {
     Ok(())
 }
 
+fn is_newer(a: &str, b: &str) -> bool {
+    let v = |s: &str| s.split('.').map(|n| n.parse::<u64>().unwrap_or(0)).collect::<Vec<_>>();
+    v(a) > v(b)
+}
+
 /// Télécharge, vérifie et met en place la version `version` à côté de l'actuelle ; renvoie l'exe à relancer.
 fn stage(version: &str) -> Result<PathBuf> {
     if version.is_empty() || !version.chars().all(|c| c.is_ascii_digit() || c == '.') {
         bail!("numéro de version invalide");
+    }
+    // Anti-retour arrière : une ancienne version signée (faille connue) n'est jamais réinstallée.
+    if !is_newer(version, env!("CARGO_PKG_VERSION")) {
+        bail!("version {version} non plus récente que l'actuelle");
     }
     let cur = exe()?;
     let new = cur.with_extension("exe.new");
@@ -151,6 +160,14 @@ pub async fn update_portable(app: AppHandle, version: String) -> Result<(), Stri
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pas_de_retour_arriere() {
+        assert!(is_newer("0.61.0", "0.60.9"));
+        assert!(is_newer("0.60.10", "0.60.9"));
+        assert!(!is_newer("0.60.0", "0.60.0"));
+        assert!(!is_newer("0.59.9", "0.60.0"));
+    }
 
     #[test]
     fn portable_detection() {

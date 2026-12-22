@@ -17,6 +17,7 @@ const ALLOWED_URL_PREFIXES: &[&str] = &[
     "https://github.com/Heiphaistos/PureRGB/releases/download/",
     "https://github.com/GyanD/codexffmpeg/releases/download/",
     "https://github.com/nefarius/ViGEmBus/releases/download/",
+    "https://github.com/desowin/usbpcap/releases/download/",
 ];
 
 /// Hôtes où une redirection GitHub (releases) peut légitimement aboutir.

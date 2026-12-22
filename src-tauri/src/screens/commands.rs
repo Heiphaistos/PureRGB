@@ -166,6 +166,12 @@ pub fn media_delete(m: Mgr, id: String) -> Res<()> {
 /// Exporte un thème (design + médias) : `id` d'un design de la bibliothèque, ou `layout` (éditeur, non enregistré).
 #[tauri::command]
 pub async fn theme_export(m: Mgr<'_>, id: Option<String>, layout: Option<Layout>, path: String) -> Res<()> {
+    // Écrit avec les droits admin : seulement un fichier .purergb-theme à un chemin absolu, jamais un
+    // fichier système (dll, exe, ini…) même si l'interface était compromise.
+    let p = Path::new(&path);
+    if !p.is_absolute() || !p.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(theme_pack::THEME_EXT)) {
+        return Err(format!("chemin refusé (fichier .{} attendu)", theme_pack::THEME_EXT));
+    }
     let layout = match (id, layout) {
         (_, Some(l)) => l,
         (Some(id), None) => m.designs.get(&id).map_err(err)?,
