@@ -86,6 +86,6 @@ Tauri v2 (Rust) + Vue 3 + TypeScript. Backends : client TCP OpenRGB SDK (protoco
 
 ## Licence
 
-PureRGB : MIT — les protocoles matériels natifs sont réimplémentés d'après la documentation publique des projets OpenRGB et liquidctl (aucun code GPL inclus dans PureRGB).
+© 2026 Heiphaistos. Tous droits réservés : copie, modification et redistribution interdites sans accord écrit. Voir [LICENSE](LICENSE). Les protocoles matériels natifs sont réimplémentés d'après la documentation publique des projets OpenRGB et liquidctl (aucun code GPL inclus dans PureRGB).
 
 OpenRGB est distribué en binaire séparé, non modifié, sous licence **GPLv2** — © CalcProgrammer1 et contributeurs, sources : https://gitlab.com/CalcProgrammer1/OpenRGB. PureRGB communique avec lui uniquement par son API réseau SDK (processus distinct).

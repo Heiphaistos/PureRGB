@@ -8,7 +8,7 @@ Tauri v2 (Rust) + Vue 3 + TypeScript. Windows 10/11 uniquement. Interface 100 % 
 - Zéro `unwrap()`/`expect()` hors tests, zéro `any`, zéro code mort, zéro `try/catch` vide. Toute entrée externe est validée (octets USB, JSON de layout, chemins de fichiers, taille d'image).
 - Un protocole matériel = **un fichier driver** + des **tests d'octets** (trames attendues construites à la main d'après la doc/capture, pas d'après le code testé).
 - Aucun protocole inventé. Chaque driver cite sa source (doc publique, capture, analyse REA) en tête de fichier ; un champ inconnu reste marqué `// INCONNU` et n'est jamais deviné.
-- Licences : on réimplémente d'après la **documentation du protocole**, jamais de code GPL copié (PureRGB = MIT). Pas d'assets (thèmes, polices, images) copiés d'un logiciel constructeur.
+- Licences : on réimplémente d'après la **documentation du protocole**, jamais de code GPL copié (PureRGB = tous droits réservés). Pas d'assets (thèmes, polices, images) copiés d'un logiciel constructeur.
 - Version : incrémenter à chaque modif (`package.json`, `Cargo.toml`, `tauri.conf.json`) + `CHANGELOG.md`.
 - Commits atomiques, messages impératifs en anglais. Avant chaque release : `cargo test`, `npm run build`, `npm ci`.
 - Sécurité : exécutable élevé → binaires gérés uniquement depuis `%ProgramFiles%\PureRGB\`, téléchargements épinglés SHA-256 + URL en liste blanche (voir `trust.rs`).
